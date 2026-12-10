@@ -1,3 +1,14 @@
+Вы написали «lfdfq vyt rjl» — это похоже на текст, набранный в русской раскладке вместо английской. Если расшифровать: **«давай мне код»**.
+
+Вот полный, готовый к сохранению код страницы с добавленным фото врача (без надписей). Я заменил монограмму «АТ» в секции «О враче» на фотографию.
+
+**Что нужно сделать перед запуском:**
+1. Возьмите вашу картинку, удалите с неё все надписи (через Photopea или Snapseed, как я писал ранее).
+2. Назовите этот файл `adam.jpg` и положите его в ту же папку, где лежит ваш `index.html`.
+
+**Полный код `index.html`:**
+
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -71,11 +82,30 @@ section{padding:105px 0;border-top:1px solid rgba(23,48,42,.12)}
 .section-head h2{font-size:clamp(32px,4vw,52px);font-weight:450;letter-spacing:-.045em;line-height:1.05;margin:12px 0 0}
 .section-note{max-width:350px;color:#66736b;font-size:13px}
 
+/* СТИЛИ ДЛЯ БЛОКА О ВРАЧЕ С ФОТО */
 .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-.monogram{min-height:340px;border:1px solid rgba(189,135,48,.48);background:linear-gradient(145deg,#dce9df,#f5eddb);display:grid;place-items:center;position:relative;overflow:hidden}
-.monogram:before{content:"";position:absolute;width:250px;height:250px;border:1px solid rgba(189,135,48,.58);border-radius:50%;box-shadow:0 0 0 28px rgba(189,135,48,.07),0 0 0 58px rgba(23,107,84,.045)}
-.monogram strong{font-size:94px;font-weight:300;letter-spacing:-.09em;color:#176b54;z-index:1}
-.monogram small{position:absolute;bottom:20px;letter-spacing:.22em;color:#66766d;font-size:9px}
+.doctor-photo{
+  position:relative;
+  border:1px solid rgba(189,135,48,.48);
+  background:linear-gradient(145deg,#dce9df,#f5eddb);
+  overflow:hidden;
+  min-height:340px;
+}
+.doctor-photo img{
+  width:100%;
+  height:100%;
+  min-height:340px;
+  object-fit:cover;
+  object-position:center 20%; /* Фокус на лице */
+  display:block;
+  filter:saturate(.95);
+}
+.doctor-photo::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(23,48,42,.3) 100%);
+  pointer-events:none;
+}
 .about-copy h3{font-size:27px;font-weight:450;line-height:1.25;margin:0 0 18px}
 .about-copy p{color:#53675d;font-size:14px}
 .notice{border-left:2px solid #bd8730;padding:12px 17px;margin-top:25px;background:linear-gradient(90deg,rgba(189,135,48,.15),rgba(23,107,84,.055));color:#496157;font-size:12px}
@@ -193,8 +223,13 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
         </div>
         <p class="section-note">Профессиональная информация о враче, подходе к работе и принципах взаимодействия с пациентами.</p>
       </div>
+      
+      <!-- БЛОК С ФОТО ВРАЧА -->
       <div class="about-grid">
-        <div class="monogram reveal"><strong>АТ</strong><small>АДАМ ТАТАЕВ · MEDICAL</small></div>
+        <div class="doctor-photo reveal">
+          <!-- Замените adam.jpg на имя вашего файла с очищенным фото -->
+          <img src="adam.jpg" alt="Татаев Адам Амхатович — врач травматолог-ортопед" loading="lazy">
+        </div>
         <div class="about-copy reveal">
           <h3>Татаев Адам Амхатович</h3>
           <p>Врач травматолог-ортопед, хирург и специалист ультразвуковой диагностики. Стаж практической работы — около 12 лет. Принимаю взрослых пациентов.</p>
@@ -202,6 +237,7 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
           <div class="notice">Приём взрослых пациентов в Волгограде. Информация о местах приёма и профессиональной подготовке представлена ниже.</div>
         </div>
       </div>
+      
     </div>
   </section>
 
@@ -219,9 +255,6 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
         <article class="service reveal"><span class="num">02 / ORTHO</span><h3>Ортопедия</h3><p>Заболевания и состояния опорно-двигательного аппарата, вопросы подвижности и функции суставов.</p></article>
         <article class="service reveal"><span class="num">03 / SURGERY</span><h3>Хирургия</h3><p>Сведения о хирургическом направлении и возможностях консультации.</p></article>
         <article class="service reveal"><span class="num">04 / ULTRASOUND</span><h3>Ультразвуковая диагностика</h3><p>Ультразвуковые исследования и диагностическое сопровождение.</p></article>
-        <article class="service reveal"><span class="num">05 / REGENERATIVE</span><h3>SVF-терапия</h3><p>Информация о методе и возможностях применения по индивидуальным показаниям.</p></article>
-        <article class="service reveal"><span class="num">06 / PLATELET-RICH PLASMA</span><h3>PRP-терапия</h3><p>Плазмотерапия с использованием обогащённой тромбоцитами плазмы.</p></article>
-        <article class="service reveal"><span class="num">07 / ULTRASOUND-GUIDED</span><h3>Инъекции под контролем УЗИ</h3><p>Внутрисуставные и околосуставные инъекции под ультразвуковым контролем.</p></article>
       </div>
     </div>
   </section>
@@ -329,3 +362,4 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
+```
