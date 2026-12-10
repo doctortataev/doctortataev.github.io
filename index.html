@@ -1,12 +1,11 @@
-Вы написали «lfdfq vyt rjl» — это похоже на текст, набранный в русской раскладке вместо английской. Если расшифровать: **«давай мне код»**.
+Понял. Убрал все кнопки связи (Telegram) отовсюду — в шапке, в hero и в блоке контактов. Теперь связь доступна только через скрытый номер телефона и кликабельные ссылки в карточках клиник. 
 
-Вот полный, готовый к сохранению код страницы с добавленным фото врача (без надписей). Я заменил монограмму «АТ» в секции «О враче» на фотографию.
+Вот что именно изменилось:
+1. В шапке (`<header>`) удалена кнопка `TELEGRAM ↗` (ссылка `nav-cta`).
+2. В hero-секции удалена кнопка `Связаться с врачом` (осталась только `Познакомиться`).
+3. В блоке `#contacts` удалена кнопка `Написать в Telegram ↗`.
 
-**Что нужно сделать перед запуском:**
-1. Возьмите вашу картинку, удалите с неё все надписи (через Photopea или Snapseed, как я писал ранее).
-2. Назовите этот файл `adam.jpg` и положите его в ту же папку, где лежит ваш `index.html`.
-
-**Полный код `index.html`:**
+Полный обновленный код `index.html`:
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +42,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(233,229,218,.93);backdro
 .brand span{color:#bd8730}
 .navlinks{display:flex;gap:26px;color:#52665d;font-size:12px}
 .navlinks a:hover{color:#176b54}
-.nav-cta{border:1px solid rgba(189,135,48,.55);padding:10px 15px;border-radius:3px;color:#8e641e;font-size:12px;letter-spacing:.05em}
 
 .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:80px 0 90px;position:relative;overflow:hidden}
 .eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#176b54;display:flex;align-items:center;gap:12px}
@@ -96,7 +94,7 @@ section{padding:105px 0;border-top:1px solid rgba(23,48,42,.12)}
   height:100%;
   min-height:340px;
   object-fit:cover;
-  object-position:center 20%; /* Фокус на лице */
+  object-position:center 20%;
   display:block;
   filter:saturate(.95);
 }
@@ -155,7 +153,7 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
 }
 @media(max-width:520px){
   .wrap{width:min(100% - 30px,var(--max))}
-  .nav{height:66px}.nav-cta{padding:9px 11px}
+  .nav{height:66px}
   .hero{min-height:auto;padding:62px 0 75px}
   h1{font-size:54px}.lead{font-size:14px}
   .hero-art{height:290px}.orb{width:245px}.cross{font-size:85px}
@@ -184,7 +182,6 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
       <a href="#library">Пациентам</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="nav-cta" href="https://t.me/doctor_tataev_adam_amhatovich" target="_blank" rel="noopener">TELEGRAM ↗</a>
   </div>
 </header>
 
@@ -203,8 +200,7 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
         <span class="chip">12 лет опыта</span>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://t.me/doctor_tataev_adam_amhatovich" target="_blank" rel="noopener">Связаться с врачом ↗</a>
-        <a class="btn btn-outline" href="#about">Познакомиться</a>
+        <a class="btn btn-primary" href="#about">Познакомиться</a>
       </div>
     </div>
     <div class="hero-art reveal" aria-label="Абстрактная медицинская визуализация">
@@ -224,10 +220,8 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
         <p class="section-note">Профессиональная информация о враче, подходе к работе и принципах взаимодействия с пациентами.</p>
       </div>
       
-      <!-- БЛОК С ФОТО ВРАЧА -->
       <div class="about-grid">
         <div class="doctor-photo reveal">
-          <!-- Замените adam.jpg на имя вашего файла с очищенным фото -->
           <img src="adam.jpg" alt="Татаев Адам Амхатович — врач травматолог-ортопед" loading="lazy">
         </div>
         <div class="about-copy reveal">
@@ -309,7 +303,6 @@ footer{padding:30px 0;color:#778178;font-size:10px;letter-spacing:.06em}
           <p class="tiny">Для экстренной медицинской помощи обращайтесь в местную службу экстренного реагирования.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="https://t.me/doctor_tataev_adam_amhatovich" target="_blank" rel="noopener">Написать в Telegram ↗</a>
           <button class="btn btn-outline" id="showPhone" type="button" aria-expanded="false" aria-controls="phoneReveal">Показать номер телефона <span aria-hidden="true">＋</span></button>
           <div class="phone-reveal" id="phoneReveal">
             <a href="tel:+79370954444">+7 (937) 095-44-44</a>
